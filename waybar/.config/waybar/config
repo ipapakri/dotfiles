@@ -1,0 +1,136 @@
+// =============================================================================
+// WAYBAR CONFIGURATION (ported from polybar)
+// Save as ~/.config/waybar/config.jsonc
+// =============================================================================
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "spacing": 0,
+
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "pulseaudio",
+        "memory",
+        "cpu",
+        "battery",
+        "bluetooth",
+        "custom/network",
+        "tray"
+    ],
+
+    // ---------------------------------------------------------------- workspaces
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": false,
+        "format": "{name}"
+    },
+
+    "sway/mode": {
+        "format": "{}"
+    },
+
+    // --------------------------------------------------------------------- clock
+    "clock": {
+        "interval": 1,
+        "format": "{:%a, %b %d %H:%M}",
+        // Your existing yad popup. If it doesn't open, try plain `yad --calendar`
+        "on-click": "~/.config/polybar/scripts/calendar/calendar.sh --popup",
+        // Built-in calendar on hover, as an alternative to the popup
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#88C0D0'><b>{}</b></span>",
+                "weekdays": "<span color='#81A1C1'><b>{}</b></span>",
+                "today": "<span color='#EBCB8B'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // ---------------------------------------------------------------- pulseaudio
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "muted",
+        "format-icons": {
+            "default": ["\uf026", "\uf027", "\uf028"]
+        },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "scroll-step": 5
+    },
+
+    // ------------------------------------------------------------- memory / cpu
+    "memory": {
+        "interval": 2,
+        "format": "\uf2db {percentage}%"
+    },
+
+    "cpu": {
+        "interval": 2,
+        "format": "\uf4bc {usage}%"
+    },
+
+    // ------------------------------------------------------------------ battery
+    "battery": {
+        "bat": "BAT0",
+        "adapter": "AC",
+        "full-at": 100,
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "\uf0e7 {capacity}%",
+        "format-plugged": "\uf1e6 {capacity}%",
+        "format-full": "\uf1e6 {capacity}%",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"]
+    },
+
+    // ---------------------------------------------------------------- bluetooth
+    // Native module instead of the bluetoothctl script; click still uses
+    // your script to toggle power.
+    "bluetooth": {
+        "format": "\udb80\udcaf {status}",
+        "format-on": "\udb80\udcaf on",
+        "format-off": "\udb80\udcb2 off",
+        "format-disabled": "\udb80\udcb2 off",
+        "format-connected": "\udb80\udcb1 {device_alias}",
+        "format-connected-battery": "\udb80\udcb1 {device_alias} {device_battery_percentage}%",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "~/.config/polybar/scripts/polybar-scripts/polybar-scripts/system-bluetooth-bluetoothctl/system-bluetooth-bluetoothctl.sh --toggle",
+        "on-click-right": "blueman-manager"
+    },
+
+    // ------------------------------------------------------------------ network
+    // Your own script. With no "interval", waybar reads it continuously
+    // (same as polybar's tail = true).
+    "custom/network": {
+        "exec": "~/.config/polybar/scripts/active-network-detection/active-network-detection.sh",
+        "format": "{}",
+        "escape": true
+    },
+
+    // Native alternative if the script prints polybar-only formatting:
+    // "network": {
+    //     "format-wifi": "\uf1eb {essid}",
+    //     "format-ethernet": "\udb80\ude00 {ipaddr}",
+    //     "format-disconnected": "\udb82\udd2e offline",
+    //     "tooltip-format": "{ifname} {ipaddr}/{cidr}",
+    //     "on-click": "nm-connection-editor"
+    // },
+
+    // --------------------------------------------------------------------- tray
+    "tray": {
+        "icon-size": 16,
+        "spacing": 8
+    }
+}

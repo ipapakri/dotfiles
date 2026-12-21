@@ -5,10 +5,10 @@
 set $mod Mod4
 
 # Terminal (i3-sensible-terminal is part of i3, so set one explicitly)
-set $term foot
+set $term kitty
 
 # Application launcher (needs rofi 2.0+ or rofi-wayland; wofi/fuzzel also work)
-set $menu rofi -show drun -show-icons
+set $menu wofi -show drun -show-icons
 
 # Font for window titles and swaybar
 font pango:JetBrainsMono Nerd Font 10
@@ -100,16 +100,16 @@ bindsym $mod+Return exec $term
 bindsym $mod+Shift+q kill
 
 # Launcher (keeps the snap path so snap apps show up)
-bindsym $mod+d exec sh -c 'XDG_DATA_DIRS="/var/lib/snapd/desktop:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" rofi -show drun -show-icons'
+bindsym $mod+d exec sh -c 'XDG_DATA_DIRS="/var/lib/snapd/desktop:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" wofi --show drun -show-icons'
 
 # Window switcher
-bindsym $mod+Tab exec rofi -show window
+bindsym $mod+Tab exec wofi --show window
 
 # Run command
-bindsym $mod+Shift+d exec rofi -show run
+bindsym $mod+Shift+d exec wofi --show run
 
 # SSH connections
-bindsym $mod+Shift+s exec rofi -show ssh
+bindsym $mod+Shift+s exec wofi --show ssh
 
 # Change focus
 bindsym $mod+j focus left
