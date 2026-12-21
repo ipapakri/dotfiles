@@ -12,7 +12,7 @@
 set $mod Mod4
 
 # Application launcher
-set $menu rofi -show drun -show-icons
+set $menu wofi -show drun -show-icons
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
@@ -26,7 +26,7 @@ font pango:JetBrainsMono Nerd Font 10
 
 # Start XDG autostart .desktop files using dex. See also
 # https://wiki.archlinux.org/index.php/XDG_Autostart
-exec --no-startup-id dex --autostart --environment i3
+#exec --no-startup-id dex --autostart --environment i3
 
 # The combination of xss-lock, nm-applet and pactl is a popular choice, so
 # they are included here as an example. Modify as you see fit.
@@ -37,10 +37,10 @@ exec --no-startup-id dex --autostart --environment i3
 
 # NetworkManager is the most popular way to manage wireless networks on Linux,
 # and nm-applet is a desktop environment-independent system tray GUI for it.
-exec --no-startup-id nm-applet
-exec --no-startup-id blueman-applet
-exec --no-startup-id pasystray
-exec --no-startup-id ibus-daemon -drx --panel=disable
+#exec --no-startup-id nm-applet
+#exec --no-startup-id blueman-applet
+#exec --no-startup-id pasystray
+#exec --no-startup-id ibus-daemon -drx --panel=disable
 
 # Use pactl to adjust volume in PulseAudio.
 set $refresh_i3status killall -SIGUSR1 i3status
@@ -60,7 +60,7 @@ hide_edge_borders smart
 for_window [class=".*"] border pixel 2
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+bindsym $mod+Return exec kitty
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -69,7 +69,7 @@ bindsym $mod+Shift+q kill
 # bindsym $mod+d exec --no-startup-id dmenu_run
 # bindsym $mod+d exec --no-startup-id dmenu_run -i -nb '#2E3440' -nf '#ECEFF4' -sb '#88C0D0' -sf '#2E3440' -fn 'JetBrains Mono-10'
 # bindsym $mod+d exec "rofi -i -show drun"
-bindsym $mod+d exec --no-startup-id sh -c 'GTK_IM_MODULE=xim QT_IM_MODULE=xim XMODIFIERS=@im=none XDG_DATA_DIRS="/var/lib/snapd/desktop:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" rofi -show drun'
+bindsym $mod+d exec --no-startup-id sh -c 'GTK_IM_MODULE=xim QT_IM_MODULE=xim XMODIFIERS=@im=none XDG_DATA_DIRS="/var/lib/snapd/desktop:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" wofi --show drun'
 #bindsym $mod+d exec --no-startup-id 'rofi -show drun'
 
 
@@ -179,7 +179,8 @@ bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+#bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'You pressed the exit shortcut. Do you really want to exit i3? This will end your X session.' -B 'Yes, exit i3' 'i3-msg exit'"
+bindsym $mod+Shift+e exec swaynag -t warning -m 'Exit Sway?' -B 'Yes, exit sway' 'swaymsg exit'
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -210,9 +211,9 @@ bindsym $mod+r mode "resize"
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
-#bar {
-#        status_command i3status -c /home/ipapakri/.config/i3status/i3status.conf
-#}
+bar {
+        swaybar_command waybar
+}
 
 #bar {
 #    status_command /home/ipapakri/.config/i3/kb-layout-status.sh
@@ -224,13 +225,13 @@ bindsym $mod+r mode "resize"
 #}
 
 # Comment out the i3bar section and add:
-exec_always --no-startup-id ~/.config/polybar/launch_polybar.sh
+#exec_always --no-startup-id ~/.config/polybar/launch_polybar.sh
 
 # Display Wallpaper
-exec_always feh --bg-fill /home/ipapakri/Pictures/a_landscape_with_mountains_and_stars_01.png
+output * bg ~/Pictures/a_landscape_with_mountains_and_stars_01.png fill
 
 # Window Compisitor
-exec_always picom
+#exec_always picom
 
 # Backlight
 #
@@ -239,10 +240,10 @@ bindsym XF86MonBrightnessDown exec brightnessctl -c backlight set 5%-
 #
 
 # Enable touchpad taping
-exec xinput set-prop "Synaptics TM3276-022" "libinput Tapping Enabled" 1
+#exec xinput set-prop "Synaptics TM3276-022" "libinput Tapping Enabled" 1
 
 # Language support 
-exec_always --no-startup-id setxkbmap -model pc105 -layout us,gr -option grp:alt_shift_toggle
+#exec_always --no-startup-id setxkbmap -model pc105 -layout us,gr -option grp:alt_shift_toggle
 
 #exec_always --no-startup-id sh -c 'date; setxkbmap -query' >> /tmp/xkb.log
 #exec_always --no-startup-id sh -c 'sleep 3; date; setxkbmap -query' >> /tmp/xkb.log
@@ -257,4 +258,4 @@ gaps outer 5px
 smart_gaps on
 smart_borders on
 
-for_window [class="Yad" title="polybar-calendar"] floating enable, border
+#for_window [class="Yad" title="polybar-calendar"] floating enable, border
