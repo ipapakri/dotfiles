@@ -16,7 +16,7 @@
         "cpu",
         "battery",
         "bluetooth",
-        "custom/network",
+        "network",
         "tray"
     ],
 
@@ -62,20 +62,21 @@
         "format-icons": {
             "default": ["\uf026", "\uf027", "\uf028"]
         },
-        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
-        "on-click-right": "pavucontrol",
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
         "scroll-step": 5
     },
 
     // ------------------------------------------------------------- memory / cpu
     "memory": {
         "interval": 2,
-        "format": "\uf2db {percentage}%"
+        "format": "\uf1c0 {percentage}%",
+        "tooltip-format": "{used:0.1f} / {total:0.1f} GiB used"
     },
 
     "cpu": {
         "interval": 2,
-        "format": "\uf4bc {usage}%"
+        "format": "\uf2db {usage}%"
     },
 
     // ------------------------------------------------------------------ battery
@@ -102,6 +103,7 @@
         "format-on": "\udb80\udcaf on",
         "format-off": "\udb80\udcb2 off",
         "format-disabled": "\udb80\udcb2 off",
+        "format-no-controller": "",
         "format-connected": "\udb80\udcb1 {device_alias}",
         "format-connected-battery": "\udb80\udcb1 {device_alias} {device_battery_percentage}%",
         "tooltip-format-connected": "{device_enumerate}",
@@ -111,22 +113,23 @@
     },
 
     // ------------------------------------------------------------------ network
-    // Your own script. With no "interval", waybar reads it continuously
-    // (same as polybar's tail = true).
-    "custom/network": {
-        "exec": "~/.config/polybar/scripts/active-network-detection/active-network-detection.sh",
-        "format": "{}",
-        "escape": true
+    "network": {
+        "interval": 5,
+        "format-wifi": "{icon} {essid}",
+        "format-ethernet": "\udb80\ude00 wired",
+        "format-linked": "\udb80\ude00 no IP",
+        "format-disconnected": "\udb82\udd2e offline",
+        "format-icons": [
+            "\udb82\udd2f",
+            "\udb82\udd1f",
+            "\udb82\udd22",
+            "\udb82\udd25",
+            "\udb82\udd28"
+        ],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr} on {ifname}",
+        "tooltip-format-ethernet": "{ipaddr}/{cidr} on {ifname}",
+        "on-click": "nm-connection-editor"
     },
-
-    // Native alternative if the script prints polybar-only formatting:
-    // "network": {
-    //     "format-wifi": "\uf1eb {essid}",
-    //     "format-ethernet": "\udb80\ude00 {ipaddr}",
-    //     "format-disconnected": "\udb82\udd2e offline",
-    //     "tooltip-format": "{ifname} {ipaddr}/{cidr}",
-    //     "on-click": "nm-connection-editor"
-    // },
 
     // --------------------------------------------------------------------- tray
     "tray": {
