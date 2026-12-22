@@ -1,0 +1,6 @@
+show=drun,run
+allow_images=true
+term=alacritty
+location=center
+hide_scroll=true
+prompt=All
