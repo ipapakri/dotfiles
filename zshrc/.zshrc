@@ -108,6 +108,10 @@ if (( $+commands[fzf] )); then
   fi
 fi
 
+alias ls="eza --icons --git -a"
+alias ll="eza -l --icons --git -a"
+alias lt="eza --tree --level=2 --long --icons --git -a"
+
 # nvm
 export NVM_DIR="$HOME/.nvm"
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
