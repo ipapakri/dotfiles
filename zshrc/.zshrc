@@ -29,6 +29,17 @@ source "$ZINIT_HOME/zinit.zsh"
 # Before the plugins, so it doesn't reset their bindings.
 bindkey -e
 
+# Home/End; terminals send either form
+bindkey '^[[H' beginning-of-line
+bindkey '^[OH' beginning-of-line
+bindkey '^[[F' end-of-line
+bindkey '^[OF' end-of-line
+
+# Delete, Ctrl-Left/Right
+bindkey '^[[3~' delete-char
+bindkey '^[[1;5D' backward-word
+bindkey '^[[1;5C' forward-word
+
 # ---- Prompt ------------------------------------------------------------------
 # Settings live in ~/.config/spaceship.zsh
 zinit ice depth=1; zinit light spaceship-prompt/spaceship-prompt
@@ -108,9 +119,11 @@ if (( $+commands[fzf] )); then
   fi
 fi
 
-alias ls="eza --icons --git -a"
-alias ll="eza -l --icons --git -a"
-alias lt="eza --tree --level=2 --long --icons --git -a"
+if (( $+commands[eza] )); then
+  alias ls="eza --icons --git -a"
+  alias ll="eza -l --icons --git -a"
+  alias lt="eza --tree --level=2 --long --icons --git -a"
+fi
 
 # nvm
 export NVM_DIR="$HOME/.nvm"
